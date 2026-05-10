@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stok Bahan Ajar SITTA</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="page-layout">
+      <header class="page-header">
+        <h1>Informasi Stok Bahan Ajar</h1>
+        <p>Daftar bahan ajar tersedia dan form tambah stok baru.</p>
+      </header>
+
+      <section class="card stock-card">
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Buku</th>
+              <th>Kode Lokasi</th>
+              <th>Kode Barang</th>
+              <th>Jenis</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in data" :key="item.kodeBarang">
+              <td class="cover-cell">
+                <img :src="item.cover" alt="Cover {{ item.namaBarang }}" />
+                <div>
+                  <strong>{{ item.namaBarang }}</strong>
+                </div>
+              </td>
+              <td>{{ item.kodeLokasi }}</td>
+              <td>{{ item.kodeBarang }}</td>
+              <td>{{ item.jenisBarang }}</td>
+              <td>{{ item.edisi }}</td>
+              <td>{{ item.stok }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card form-card">
+        <h2>Tambah Stok Baru</h2>
+        <div class="form-grid">
+          <input v-model="kodeLokasi" placeholder="Kode Lokasi" />
+          <input v-model="kodeBarang" placeholder="Kode Barang" />
+          <input v-model="namaBarang" placeholder="Nama Barang" />
+          <input v-model="jenisBarang" placeholder="Jenis Barang" />
+          <input v-model="edisi" placeholder="Edisi" />
+          <input
+            v-model.number="stok"
+            placeholder="Stok"
+            type="number"
+            min="0"
+          />
+          <input v-model="cover" placeholder="Cover image path" />
+        </div>
+        <button @click="tambah" class="btn-primary">Tambah Stok</button>
+      </section>
+    </div>
+
+    <script src="js/vue.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          data: dataBahanAjar,
+          kodeLokasi: "",
+          kodeBarang: "",
+          namaBarang: "",
+          jenisBarang: "BMP",
+          edisi: "1",
+          stok: null,
+          cover: "assets/pengantar_komunikasi.jpg",
+        },
+        methods: {
+          tambah() {
+            if (
+              !this.kodeLokasi ||
+              !this.kodeBarang ||
+              !this.namaBarang ||
+              this.stok === null
+            ) {
+              alert("Lengkapi semua data stok.");
+              return;
+            }
+
+            this.data.push({
+              kodeLokasi: this.kodeLokasi,
+              kodeBarang: this.kodeBarang,
+              namaBarang: this.namaBarang,
+              jenisBarang: this.jenisBarang,
+              edisi: this.edisi,
+              stok: this.stok,
+              cover: this.cover || "assets/pengantar_komunikasi.jpg",
+            });
+
+            this.kodeLokasi = "";
+            this.kodeBarang = "";
+            this.namaBarang = "";
+            this.jenisBarang = "BMP";
+            this.edisi = "1";
+            this.stok = null;
+            this.cover = "assets/pengantar_komunikasi.jpg";
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

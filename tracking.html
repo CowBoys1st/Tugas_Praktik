@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tracking SITTA</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="page-layout">
+      <header class="page-header">
+        <h1>Tracking Pengiriman</h1>
+        <p>Masukkan Nomor Delivery Order untuk melihat status pengiriman.</p>
+      </header>
+
+      <section class="card track-card">
+        <div class="input-group search-row">
+          <input v-model="kode" placeholder="Nomor DO" />
+          <button @click="cari" class="btn-primary">Cari</button>
+        </div>
+
+        <div v-if="pesan" class="alert">{{ pesan }}</div>
+
+        <div v-if="hasil" class="tracking-result">
+          <div class="result-header">
+            <div>
+              <h2>{{ hasil.nama }}</h2>
+              <p class="status-chip">Status: {{ hasil.status }}</p>
+            </div>
+          </div>
+
+          <div class="progress">
+            <div class="progress-fill" :style="{ width: progress + '%' }"></div>
+          </div>
+
+          <dl class="detail-list">
+            <dt>Ekspedisi</dt>
+            <dd>{{ hasil.ekspedisi }}</dd>
+            <dt>Tanggal Kirim</dt>
+            <dd>{{ hasil.tanggalKirim }}</dd>
+            <dt>Paket</dt>
+            <dd>{{ hasil.paket }}</dd>
+            <dt>Total</dt>
+            <dd>{{ hasil.total }}</dd>
+          </dl>
+
+          <h3>Riwayat Perjalanan</h3>
+          <ul class="timeline">
+            <li v-for="(p, index) in hasil.perjalanan" :key="index">
+              <strong>{{ p.waktu }}</strong>
+              <p>{{ p.keterangan }}</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/vue.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          kode: "",
+          hasil: null,
+          pesan: "",
+        },
+        computed: {
+          progress() {
+            if (!this.hasil) return 0;
+            if (this.hasil.status === "Dalam Perjalanan") return 60;
+            if (this.hasil.status === "Dikirim") return 100;
+            return 40;
+          },
+        },
+        methods: {
+          cari() {
+            this.hasil = dataTracking[this.kode.trim()];
+            if (!this.hasil) {
+              this.pesan = "Data nomor DO tidak ditemukan.";
+              this.hasil = null;
+            } else {
+              this.pesan = "";
+            }
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

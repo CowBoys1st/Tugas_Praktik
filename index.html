@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SITTA Login</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="login-container">
+        <div class="card">
+          <h1>LOGIN SITTA</h1>
+          <p class="subtitle">Sistem Informasi Tiras & Transaksi</p>
+
+          <form @submit.prevent="login">
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" v-model="email" required />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" v-model="password" required />
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+          </form>
+
+          <div class="extra">
+            <span @click="showModal('Lupa Password')">Lupa Password</span>
+            <span @click="showModal('Daftar')">Daftar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div v-if="modal" class="modal">
+        <div class="modal-box">
+          <h3>{{ modal }}</h3>
+
+          <form
+            v-if="modal === 'Lupa Password'"
+            @submit.prevent="forgotPassword"
+          >
+            <div class="input-group">
+              <label>Email</label>
+              <input
+                type="email"
+                v-model="forgotEmail"
+                required
+                placeholder="silahkan masukkan alamat email"
+              />
+            </div>
+
+            <button type="submit" class="btn-login">Kirim</button>
+          </form>
+
+          <form v-else-if="modal === 'Daftar'" @submit.prevent="register">
+            <div class="input-group">
+              <label>Nama</label>
+              <input
+                type="text"
+                v-model="registerName"
+                required
+                placeholder="Masukkan nama lengkap"
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Email</label>
+              <input
+                type="email"
+                v-model="registerEmail"
+                required
+                placeholder="Masukkan email"
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input
+                type="password"
+                v-model="registerPassword"
+                required
+                placeholder="Masukkan password"
+              />
+            </div>
+
+            <button type="submit" class="btn-login">Register</button>
+          </form>
+
+          <button class="btn-close" @click="closeModal">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/vue.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
